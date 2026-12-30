@@ -10,6 +10,7 @@ struct ReportDetailView: View {
         ZStack {
             ScrollView {
                 VStack(spacing: 32) {
+                    
                     VStack(spacing: 4) {
                         Text(report.bodyPart)
                             .font(.weesal(AppFonts.title1))

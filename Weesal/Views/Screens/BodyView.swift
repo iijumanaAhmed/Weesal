@@ -8,17 +8,20 @@ struct BodyView: View {
     @State private var showBack = false
     @State private var selectedPoint: PainPoint?
     @State private var pendingReport: Report?
-    @State private var selectedReport: Report?
+    var onReportSaved: (Report) -> Void
+    
     var body: some View {
         VStack(spacing: 16) {
-            HStack(spacing: 165) {
-                Text("وين الألم؟")
+            HStack(spacing: 170) {
+                Text("أين الألم؟")
                     .font(.weesal(AppFonts.largeTitle))
                     .foregroundStyle(Color.primaryText)
-
-                SignVideoButton(videoName: "painQuestion")
+                
+                SignVideoButton(videoName: "painQuestion", showHint: true)
             }
-
+            .zIndex(1)
+            
+            
             BodyFigure(
                 gender: gender,
                 showBack: showBack,
@@ -27,7 +30,7 @@ struct BodyView: View {
                 selectedPoint = point
             }
             .frame(maxHeight: .infinity)
-
+            
             Button {
                 withAnimation {
                     showBack.toggle()
@@ -54,18 +57,16 @@ struct BodyView: View {
             .environment(\.layoutDirection, .leftToRight)
             .ignoresSafeArea()
         }
-        .navigationDestination(item: $selectedReport) { report in
-            ReportDetailView(report: report)
-        }
         .sheet(
             item: $selectedPoint,
             onDismiss: {
                 if let report = pendingReport {
-                    selectedReport = report
+                    onReportSaved(report)
                     pendingReport = nil
                 }
             }
         ) { point in
+
             ReportFlowView(area: point.area, gender: gender) { report in
                 pendingReport = report
             }
@@ -74,7 +75,7 @@ struct BodyView: View {
 }
 
 #Preview {
-    BodyView(gender: .female)
+    BodyView(gender: .female) { report in }
         .environment(\.layoutDirection, .rightToLeft)
         .modelContainer(for: Report.self, inMemory: true)
 }

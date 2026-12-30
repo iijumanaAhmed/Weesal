@@ -85,7 +85,6 @@ struct ReportsView: View {
                 }
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
-                
             }
         }
         .padding(.top, 40)
@@ -93,7 +92,7 @@ struct ReportsView: View {
         .background {
             ZStack {
                 Color.primaryColor
-                Blob(color: Color.secondaryColor.opacity(0.8), size: 260, x: -150, y: -420)
+                Blob(color: Color.secondaryColor.opacity(0.8), size: 260, x: -150, y: -510)
                 Blob(color: Color.accentColor.opacity(0.8), size: 180, x: 180, y: 380)
             }
             .environment(\.layoutDirection, .leftToRight)
@@ -115,10 +114,7 @@ struct ReportsView: View {
         } message: {
             Text("هل أنت متأكد من حذف هذا التقرير؟")
         }
-        
     }
-    
-    
 }
 
 #Preview {

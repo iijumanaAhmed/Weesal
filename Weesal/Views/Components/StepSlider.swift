@@ -77,14 +77,14 @@ struct StepSlider: View {
                 
                 // الخط الملوّن
                 Capsule()
-                    .fill(color)
+                    .fill(Color.secondaryColor)
                     .frame(width: gap * CGFloat(value - 1), height: 6)
                     .offset(x: gap * CGFloat(count - value) / 2)
                 
                 // النقاط
                 ForEach(1...count, id: \.self) { item in
                     Circle()
-                        .fill(item <= value ? color : Color.borderGray)
+                        .fill(item <= value ? Color.secondaryColor : Color.borderGray)
                         .frame(width: 12, height: 12)
                         .offset(x: position(of: item))
                 }

@@ -3,7 +3,7 @@ import SwiftUI
 // MARK: - اختيار الجنس
 struct GenderView: View {
     @State var selected: Gender?
-    @State private var goToBody = false
+    var onContinue: (Gender) -> Void
     
     var body: some View {
         NavigationStack {
@@ -32,9 +32,6 @@ struct GenderView: View {
                 .ignoresSafeArea()
             }
             .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(isPresented: $goToBody) {
-                MainView(gender: selected ?? .male)
-            }
         }
         .environment(\.layoutDirection, .rightToLeft)
     }
@@ -42,12 +39,13 @@ struct GenderView: View {
     // بطاقة الاختيار
     private func card(_ gender: Gender, title: String, image: String) -> some View {
         let isSelected = selected == gender
-        
+
         return Button {
             selected = gender
+
             Task {
-                try? await Task.sleep(for: .seconds(0.4))  // عشان تبان علامة الصح
-                goToBody = true
+                try? await Task.sleep(for: .seconds(0.4))
+                onContinue(gender)
             }
         } label: {
             VStack(spacing: 10) {
@@ -75,5 +73,7 @@ struct GenderView: View {
 }
 
 #Preview {
-    GenderView()
+    GenderView { gender in
+        print("Selected gender: \(gender)")
+    }
 }

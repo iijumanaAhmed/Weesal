@@ -17,7 +17,7 @@ struct SelectableCard<Content: View>: View {
                         .strokeBorder(isSelected ? Color.secondaryColor : Color.borderGray,
                                       lineWidth: isSelected ? 2 : 1)
                 }
-                .overlay(alignment: .topLeading) {
+                .overlay(alignment: .bottomLeading) {
                     if isSelected {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.title3)
