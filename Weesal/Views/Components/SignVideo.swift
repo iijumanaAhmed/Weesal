@@ -38,6 +38,30 @@ struct SignVideo: View {
                     .foregroundStyle(Color.secondaryText)
             } else {
                 PlayerScreen(player: player)
+                switch name{
+                case "painDays":
+                    VedioCaption(caption: "كم مدة الألم بالأيام؟")
+
+                case "painLevel":
+                    VedioCaption(caption: "كم شدة الألم؟")
+
+                case "painQuestion":
+                    VedioCaption(caption: "أين الألم؟")
+
+                case "pregnant":
+                    VedioCaption(caption: "هل أنتِ حامل؟")
+
+                case "reports":
+                    VedioCaption(caption: "التقارير")
+
+                case "symptoms":
+                    VedioCaption(caption: "أين تشعر بالألم؟")
+                    
+                default:
+                    Text(" ")
+                }
+
+
             }
         }
         .aspectRatio(3 / 2, contentMode: .fit)
@@ -119,6 +143,16 @@ struct SignVideo: View {
         player.seek(to: .zero)
         player.play()
     }
+    
+    private func VedioCaption(caption: String) -> some View {
+        Text(caption)
+            .font(.weesal(AppFonts.subheadline))
+            .frame(maxWidth: .infinity)
+            .padding(4)
+            .background(Color.white.opacity(0.9))
+            .foregroundStyle(Color.primaryText)
+            .padding(.top, 230)
+    }
 }
 
 // MARK: - يعرض الفيديو بدون أزرار Apple
@@ -141,6 +175,6 @@ final class PlayerUIView: UIView {
 }
 
 #Preview {
-    SignVideo(name: "painLevel")
+    SignVideo(name: "painDays")
         .padding()
 }
