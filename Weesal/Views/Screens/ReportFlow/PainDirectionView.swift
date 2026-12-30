@@ -32,10 +32,22 @@ struct PainDirectionView: View {
         SelectableCard(isSelected: selected == direction) {
             withAnimation(.easeInOut(duration: 0.2)) { selected = direction }
         } content: {
-            Image(direction.id)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 114, height: 134)
+            ZStack(alignment: .top) {
+                Image(direction.id)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 96, height: 108)
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+                
+                Text(direction.title)
+                    .font(.weesal(AppFonts.subheadline))
+                    .foregroundStyle(Color.primaryText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, 6)
+                    .padding(.top, 8)
+            }
+            .frame(width: 114, height: 134, alignment: .top)
         }
         .accessibilityLabel(direction.title)
     }
