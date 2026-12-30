@@ -20,6 +20,11 @@ struct ReportDetailView: View {
                             .foregroundStyle(Color.secondaryText)
                     }
                     .frame(maxWidth: .infinity)
+                    .overlay (alignment: .trailing){
+                        SignVideoButton(videoName: "reports")
+                            .padding(.trailing, 16)
+
+                    }
                     .overlay(alignment: .leading) {
                         CircleButton(icon: "chevron.backward",
                                      label: "رجوع",
@@ -43,6 +48,7 @@ struct ReportDetailView: View {
                 }
             }
         }
+        .environment(\.layoutDirection, .rightToLeft)
         .background(Color.primaryColor.ignoresSafeArea())
         .navigationBarBackButtonHidden(true)
     }
@@ -73,6 +79,9 @@ struct ReportDetailView: View {
                     InfoCard(title: "المدة") {
                         DaysBadge(days: report.days)
                         Text(Format.days(report.days))
+                            .font(.weesal(AppFonts.caption))
+                        
+
                     }
                     .shadow(color: .gray.opacity(0.1), radius: 2)
 
@@ -84,6 +93,8 @@ struct ReportDetailView: View {
                                 .scaledToFit()
                                 .frame(height: 44)
                             Text(direction.title)
+                                .font(.weesal(AppFonts.caption))
+
                         }
                         .shadow(color: .gray.opacity(0.1), radius: 2)
 
@@ -96,6 +107,8 @@ struct ReportDetailView: View {
                                 .scaledToFit()
                                 .frame(height: 44)
                             Text(answer.rawValue)
+                                .font(.weesal(AppFonts.caption))
+
                         }
                         .shadow(color: .gray.opacity(0.1), radius: 2)
 
@@ -118,7 +131,7 @@ struct ReportDetailView: View {
             
             if report.symptoms.isEmpty {
                 Text("ما فيه أعراض")
-                    .font(.subheadline)
+                    .font(.weesal(AppFonts.subheadline))
                     .foregroundStyle(Color.secondaryText)
                     .padding(.horizontal, 24)
             } else {
@@ -147,7 +160,8 @@ private struct InfoCard<Content: View>: View {
     var body: some View {
         VStack(spacing: 8) {
             Text(title)
-                .font(.subheadline.bold())
+                .font(.weesal(AppFonts.subheadline))
+
             content
         }
         .font(.footnote)
