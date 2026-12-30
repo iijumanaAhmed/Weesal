@@ -14,10 +14,10 @@ struct SignVideoButton: View {
                 Image(systemName: "hand.raised")
                 Image(systemName: "play.fill").font(.caption)
             }
-            .foregroundStyle(Color.secondaryColor)
+            .foregroundStyle(Color.primaryColor)
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
-            .background(.white, in: RoundedRectangle(cornerRadius: 14))
+            .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 14))
             .shadow(color: .black.opacity(0.08), radius: 6)
             .environment(\.layoutDirection, .leftToRight)
         }
