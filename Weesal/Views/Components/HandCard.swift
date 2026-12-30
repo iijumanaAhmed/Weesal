@@ -27,7 +27,7 @@ struct HandCard: View {
             }
             .frame(height: 100)
             
-            Text(verbatim: number)
+            Text(number == "١" ?  "يوم واحد" : (number == "٢" ? "يومين" : "\(number) أيام"))
                 .font(.title.bold())
                 .environment(\.layoutDirection, .leftToRight)
         }
@@ -43,5 +43,5 @@ struct HandCard: View {
 }
 
 #Preview {
-    HandCard(hands: [2, 5], number: "+٧", foreground: .secondaryColor, background: .secondaryColorLight)
+    HandCard(hands: [2, 5], number: "٧", foreground: .secondaryColor, background: .secondaryColorLight)
 }

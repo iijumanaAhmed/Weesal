@@ -8,24 +8,14 @@ struct DaysView: View {
     var body: some View {
         VStack(spacing: 24) {
             SignVideo(name: "painDays")
-            HandCard(hands: Hands.forDays(days), number: days == 7 ? "+٧" : days.arabicDigits,
-                     foreground: .secondaryColor, background: .secondaryColorLight)
-            
-            VStack(spacing: 0) {
+
+            VStack(spacing: 32) {
+                HandCard(hands: Hands.forDays(days), number: days == 7 ? "٧+" : days.arabicDigits,
+                         foreground: .secondaryColor, background: .secondaryColorLight)
+                
                 StepSlider(step: step, value: $days, count: 7, gap: 48,
                            accessibilityText: days == 7 ? "عدد الأيام 7 أو أكثر" : "عدد الأيام \(days)")
-                HStack {
-                    Image(systemName: "sun.max.fill")
-                    Spacer()
-                    Image(systemName: "sun.max.fill")
-                }
-                .font(.title3)
-                .foregroundStyle(Color.accentColor)
-                .frame(width: 312)
-                .accessibilityHidden(true)
             }
-            
-            Spacer()
         }
     }
 }
