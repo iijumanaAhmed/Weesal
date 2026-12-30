@@ -12,7 +12,7 @@ struct PainDirectionView: View {
     }
     
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: 32) {
             SignVideo(name: "painQuestion")
             
             VStack(spacing: 32) {
@@ -24,9 +24,6 @@ struct PainDirectionView: View {
                     }
                 }
             }
-            .padding(.top, 8)
-            
-            Spacer()
         }
         .sensoryFeedback(.selection, trigger: selected)
     }

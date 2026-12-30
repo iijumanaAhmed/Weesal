@@ -36,9 +36,16 @@ struct StepHeader: View {
             
             HStack(spacing: 10) {
                 ForEach(1...totalSteps, id: \.self) { index in
-                    Circle()
-                        .fill(index <= step ? Color.accentColor : Color.trackGray)
-                        .frame(width: 14, height: 14)
+                    if index < step {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.system(size: 14))
+                            .foregroundStyle(.white, Color.secondaryColor)
+                            .transition(.scale.combined(with: .opacity))
+                    } else {
+                        Circle()
+                            .fill(index <= step ? Color.secondaryColor : Color.trackGray)
+                            .frame(width: index == step ? 16 : 14)
+                    }
                 }
             }
             .accessibilityElement(children: .ignore)
