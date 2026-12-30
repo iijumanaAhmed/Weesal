@@ -1,0 +1,15 @@
+{
+  "images" : [
+    {
+      "filename" : "pain_when_standing.pdf",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "preserves-vector-representation" : true
+  }
+}
