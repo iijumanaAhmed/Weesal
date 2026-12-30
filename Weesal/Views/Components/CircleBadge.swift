@@ -22,10 +22,9 @@ struct LevelBadge: View {
     var body: some View {
         CircleBadge(color: Color.painLevels[level - 1], size: size) {
             HStack(spacing: 1) {
-                ForEach(Hands.forDays(level), id: \.self) { hand in
-                    Image("hand\(hand)")
+                ForEach(Number.forLevel(level), id: \.self) { level in
+                    Image("face\(level)")
                         .resizable()
-                        .renderingMode(.template)
                         .scaledToFit()
                 }
             }
