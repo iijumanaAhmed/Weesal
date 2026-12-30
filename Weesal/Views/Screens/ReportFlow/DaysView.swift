@@ -3,7 +3,8 @@ import SwiftUI
 // MARK: - عدد أيام الألم (من ١ إلى ٧، و٧ = ٧ أو أكثر)
 struct DaysView: View {
     @Binding var days: Int
-    
+    private var step: String = "painDays"
+
     var body: some View {
         VStack(spacing: 24) {
             SignVideo(name: "painDays")
@@ -11,7 +12,7 @@ struct DaysView: View {
                      foreground: .secondaryColor, background: .secondaryColorLight)
             
             VStack(spacing: 0) {
-                StepSlider(value: $days, count: 7, gap: 48,
+                StepSlider(step: step, value: $days, count: 7, gap: 48,
                            accessibilityText: days == 7 ? "عدد الأيام 7 أو أكثر" : "عدد الأيام \(days)")
                 HStack {
                     Image(systemName: "sun.max.fill")
